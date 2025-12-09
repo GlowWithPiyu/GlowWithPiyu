@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlowWithPiyu ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Montserrat',sans-serif;}
+    body { background:#fff0f5; color:#333; overflow-x:hidden;}
+    header { text-align:center; padding:50px 20px 20px;}
+    header h1 { font-size:2.5em; color:#ff69b4;}
+    header p { font-size:1.2em; margin-top:10px;}
+
+    .featured-section { padding:30px 20px; text-align:center;}
+    .featured-section h2 { color:#ff1493; margin-bottom:20px;}
+    .product-section { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; padding:30px 20px;}
+
+    .product-card { background:#fff; border-radius:15px; box-shadow:0 6px 15px rgba(0,0,0,0.1); text-align:center; padding:15px; transition: transform 0.3s ease, box-shadow 0.3s ease; position:relative;}
+    .product-card:hover { transform: translateY(-8px); box-shadow:0 12px 20px rgba(0,0,0,0.2);}
+    .product-card img { width:100%; border-radius:10px; transition: transform 0.3s ease;}
+    .product-card img:hover { transform: scale(1.05);}
+    .product-card h3 { margin:15px 0 10px 0; color:#ff1493; font-size:1.1em;}
+    .product-card p { font-size:0.9em; color:#666; margin-bottom:15px;}
+    .product-card .cta-btn { text-decoration:none; background:#ff69b4; color:#fff; padding:10px 15px; border-radius:50px; font-weight:600; transition: all 0.3s ease; display:inline-block;}
+    .product-card .cta-btn:hover { background:#ff1493; transform:scale(1.05); }
+
+    .fomo { font-size:0.8em; color:#ff1493; margin-bottom:10px; display:block;}
+
+    .about { text-align:center; padding:50px 20px; background:#ffe4f0;}
+    .about h2 { color:#ff69b4; font-size:2em; margin-bottom:15px;}
+    .about p { font-size:1em; max-width:600px; margin:0 auto; line-height:1.5;}
+
+    footer { text-align:center; padding:30px 20px; background:#ff69b4; color:white;}
+    footer a { color:white; margin:0 10px; text-decoration:none; font-weight:600;}
+
+    @media(max-width:768px){ .product-section { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+    <h1>GlowWithPiyu ✨</h1>
+    <p>Your K-Drama-inspired favorites, all in one place 💖</p>
+</header>
+
+<section class="featured-section" id="featuredSection">
+    <h2>✨ Featured Products ✨</h2>
+    <div class="product-section" id="featuredProducts"></div>
+</section>
+
+<section class="product-section" id="productSection">
+    <!-- Other products will appear here dynamically -->
+</section>
+
+<section class="about">
+    <h2>About Me 🌸</h2>
+    <p>Hi! I’m Piyu, sharing my favorite beauty and fashion finds inspired by K-drama vibes ✨ Explore my handpicked products and links below and treat yourself like a lead in your own story 💖</p>
+</section>
+
+<footer>
+    <p>Follow me:</p>
+    <a href="https://www.instagram.com/YOUR_INSTAGRAM" target="_blank">Instagram</a>
+    <a href="https://www.pinterest.com/YOUR_PINTEREST" target="_blank">Pinterest</a>
+    <p>&copy; 2025 GlowWithPiyu | Affiliate links may be used</p>
+</footer>
+
+<script>
+    // ====== ADD FEATURED PRODUCTS ======
+    const featuredProductsData = [
+        {
+            name: "Centella Whitening Serum",
+            description: "Glow like a K-drama lead ✨",
+            fomo: "Loved by 1,200+ happy shoppers 💖",
+            image: "centella-serum.jpg",
+            link: "YOUR_AFFILIATE_LINK_HERE"
+        },
+        {
+            name: "Skincare Must-Have 2",
+            description: "Your next obsession 🌸",
+            fomo: "Trending this week ✨",
+            image: "product2.jpg",
+            link: "YOUR_AFFILIATE_LINK_HERE"
+        }
+    ];
+
+    const featuredProducts = document.getElementById("featuredProducts");
+    featuredProductsData.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+            <span class="fomo">${p.fomo}</span>
+            <img src="${p.image}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p>${p.description}</p>
+            <a class="cta-btn" href="${p.link}" target="_blank">Grab it now ✨</a>
+        `;
+        featuredProducts.appendChild(card);
+    });
+
+    // ====== ADD OTHER PRODUCTS ======
+    const products = [
+        {
+            name: "Product 3",
+            description: "Must-have item 💖",
+            fomo: "Popular choice 🌸",
+            image: "product3.jpg",
+            link: "YOUR_AFFILIATE_LINK_HERE"
+        },
+        {
+            name: "Product 4",
+            description: "Glow up today ✨",
+            fomo: "Loved by 900+ users 💖",
+            image: "product4.jpg",
+            link: "YOUR_AFFILIATE_LINK_HERE"
+        }
+    ];
+
+    const productSection = document.getElementById("productSection");
+    products.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+            <span class="fomo">${p.fomo}</span>
+            <img src="${p.image}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p>${p.description}</p>
+            <a class="cta-btn" href="${p.link}" target="_blank">Grab it now ✨</a>
+        `;
+        productSection.appendChild(card);
+    });
+</script>
+</body>
+</html>
